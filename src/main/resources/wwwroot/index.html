@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учёт транспортных средств</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1>УЧЁТ ТРАНСПОРТНЫХ СРЕДСТВ</h1>
+        <p>Система управления транспортом | Базовый класс Transport + дочерние классы</p>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="garage">Гараж</button>
+        <button class="nav-tab" data-tab="transport">Транспорт</button>
+        <button class="nav-tab" data-tab="car">Автомобили</button>
+        <button class="nav-tab" data-tab="airplane">Самолёты</button>
+        <button class="nav-tab" data-tab="bicycle">Велосипеды</button>
+    </nav>
+
+    <div id="garageTab" class="tab-content active">
+        <section class="control-panel">
+            <div class="panel-header">
+                <h2>Управление гаражами</h2>
+                <div class="status">
+                    <span id="garageCount">0</span> гаражей
+                </div>
+            </div>
+            <div class="create-shop-section">
+                <h3>Создать новый гараж</h3>
+                <div class="create-shop-form">
+                    <input type="text" id="garageNameInput" placeholder="Название гаража" class="shop-input">
+                    <input type="text" id="garageAddressInput" placeholder="Адрес" class="shop-input">
+                    <button class="btn btn-primary" id="createGarageBtn">Создать гараж</button>
+                </div>
+            </div>
+            <div class="shops-list">
+                <h3>Список гаражей</h3>
+                <div class="shops-grid" id="garagesGrid"></div>
+            </div>
+        </section>
+
+        <div id="garageTransportsModal" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 900px; width: 95%; max-height: 80vh; overflow-y: auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 id="garageTransportsModalTitle">Транспорт в гараже</h3>
+                    <button onclick="closeGarageTransportsModal()" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+                </div>
+                <div id="garageTransportsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="transportTab" class="tab-content">
+        <section class="control-panel">
+            <div class="panel-header">
+                <h2>Таблица Transport (базовый класс)</h2>
+                <div class="status">
+                    <span id="entityCount">0</span> записей
+                </div>
+            </div>
+            <div class="refresh-section">
+                <button class="btn btn-secondary" id="refreshBtn">ОБНОВИТЬ ВСЕ ТАБЛИЦЫ</button>
+            </div>
+        </section>
+        <div class="table-wrapper">
+            <div class="table-container">
+                <table class="data-table" id="baseTable">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Имя</th>
+                        <th>Макс. скорость</th>
+                        <th>Включение</th>
+                        <th>Гараж</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody id="baseTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="carTab" class="tab-content">
+        <section class="control-panel">
+            <div class="panel-header">
+                <h2>Управление автомобилями</h2>
+            </div>
+            <div class="constructors-section">
+                <h3>Доступные конструкторы</h3>
+                <div class="constructors-grid" id="carConstructorsContainer"></div>
+            </div>
+        </section>
+        <div class="table-wrapper">
+            <h3>Таблица Car</h3>
+            <div class="table-container">
+                <table class="data-table" id="carTable">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Двигатель</th>
+                        <th>Двери</th>
+                        <th>Страна</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody id="carTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="airplaneTab" class="tab-content">
+        <section class="control-panel">
+            <div class="panel-header">
+                <h2>Управление самолётами</h2>
+            </div>
+            <div class="constructors-section">
+                <h3>Доступные конструкторы</h3>
+                <div class="constructors-grid" id="airplaneConstructorsContainer"></div>
+            </div>
+        </section>
+        <div class="table-wrapper">
+            <h3>Таблица Airplane</h3>
+            <div class="table-container">
+                <table class="data-table" id="airplaneTable">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Двигатель</th>
+                        <th>Дальность (км)</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody id="airplaneTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="bicycleTab" class="tab-content">
+        <section class="control-panel">
+            <div class="panel-header">
+                <h2>Управление велосипедами</h2>
+            </div>
+            <div class="constructors-section">
+                <h3>Доступные конструкторы</h3>
+                <div class="constructors-grid" id="bicycleConstructorsContainer"></div>
+            </div>
+        </section>
+        <div class="table-wrapper">
+            <h3>Таблица Bicycle</h3>
+            <div class="table-container">
+                <table class="data-table" id="bicycleTable">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Тип</th>
+                        <th>Передачи</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody id="bicycleTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="loadingIndicator" class="loading" style="display: none;">Загрузка...</div>
+    <div id="errorMessage" class="error" style="display: none;"></div>
+
+    <footer class="footer">
+        <p>Система учёта транспорта v3.0 | Базовый класс + наследование + гараж</p>
+    </footer>
+</div>
+
+<div id="notification" class="notification"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
